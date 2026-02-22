@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Mangement Website 📑</title>
+</head>
+<style>
+    body{
+        margin: 0;
+        padding: 0;
+        background-color: #1E293B;
+       text-align: center;
+       font-family: sans-serif;
+       display: flex;
+       flex-direction: column;
+       align-items: center;
+       color: white;
+       
+    }
+    h2{
+        margin-top: 60px;
+    }
+    #box{
+        background-color: #1C1C1E;
+        width: 400px;
+        margin-top: 20px;
+        padding: 40px;
+        border-radius: 10px;
+    }
+    #box:hover{
+        transform: scale(1.01);
+    }
+    #task-input{
+        width: 75%;
+        height: 18px;
+        padding: 10px;
+        border-radius: 10px;
+        box-shadow: 2px 2px 8px black;
+    }
+    #add-btn{
+        border-radius: 50%;
+        height: 50px;
+        width: 50px;
+        margin-left: 10px;
+        border: none;
+        background-color: #3B82F6;
+        cursor: pointer;
+        font-weight: bold;
+    }
+    #add-btn:hover{
+        background-color: #425f88;
+        transform: scale(1.10);
+    }
+    h4{
+        font-size: 20px;
+        margin: 20px;
+        display: flex;
+    }
+    ul{
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+       
+    }
+    li{
+        background-color: #94A3B8;
+        height: 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+    }
+    li:hover{
+        transform: scale(1.01);
+    }
+
+    #check-box[type="checkbox"]{
+        accent-color: green;
+        width: 30px;
+        height: 30px;
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+    }
+
+    li strong{
+        font-size: 18px;
+        font-family: cursive;
+    }
+    
+    li button {
+        background-color: transparent;
+        border: none;
+        border-radius: 50%;
+        font-size: 15px;
+        cursor: pointer;
+    }
+    #delete-btn{
+       width: 100px;
+       height: 35px;
+       padding: 10px;
+       border-radius: 10px;
+       background-color: #EF4444;
+        box-shadow: 2px 2px 8px black;
+       color: white;
+       font-weight: bold;
+       border: none;
+       font-size: 15px;
+       margin: 30px;
+    }
+    #delete-btn:hover{
+        transform: scale(1.08);
+        background-color: #861d1d;
+        cursor: pointer;
+    }
+    strong{
+        font-size: 20px;
+        display: flex;
+        justify-content: start;
+    }
+    p{
+        font-size: smaller;
+        opacity: 90%;
+        color: gray;
+        font-size: 12px;
+        margin: 40px;
+    }
+    span{
+       margin-left: 10px;
+       font-size: 20px;
+    }
+
+    .completed {
+    
+    text-decoration: line-through;
+    color: gray;
+    opacity: 0.7;
+    }
+</style>
+<body>
+    
+
+    <h2>🧾 Task Management System</h2>
+
+    <div id="box">
+
+        <input type="text" placeholder="Enter The Task " id="task-input">
+        <button id="add-btn">╋</button>
+        <h4>Task List 📑</h4>
+
+        <ul id="list">
+
+             
+            <p id="no-task">No Task</p>
+            <!-- here we wite the task list -->
+            
+             
+             
+        </ul>
+        <button id="delete-btn">Delete All</button><br>
+        <strong>Total Number Of Task : <span id="count">0</span></strong>
+    </div>
+
+
+    <script>
+
+        let task=[]
+
+      let  input = document.getElementById('task-input')
+      let  add = document.getElementById('add-btn')
+      let delall = document.getElementById('delete-btn')
+
+
+    //   when we click the button
+
+
+    add.addEventListener('click',function add(){
+
+        let  input = document.getElementById('task-input')
+        let count =document.getElementById('count')
+        let task_data = input.value.trim()
+        
+        if (task_data === '') {
+            alert('Please Eneter the Task')
+            return
+        }
+       
+            task.push(task_data)
+            
+        input.value=''
+        input.innerHTML=''
+        displayTask(task_data)
+        let total = task.length
+        count.innerHTML = total
+    })
+
+    // display the task
+
+    function displayTask(datatext){
+        let noTask = document.getElementById('no-task')
+       
+        let list = document.getElementById('list')
+
+        noTask.style.display='none'
+
+
+        
+            let li_tag = document.createElement('li')
+
+            let storngtag = document.createElement('strong')
+            storngtag.innerHTML= datatext
+
+            let deleteTag = document.createElement('button')
+            deleteTag.innerHTML='❌'
+
+            let checkbox = document.createElement('input')
+            checkbox.id = 'check-box'
+            checkbox.type = 'checkbox'
+            
+           
+            
+            li_tag.append(checkbox,storngtag,deleteTag)
+            list.appendChild(li_tag)
+            
+        
+        checkbox.addEventListener('change',function change (){
+            if (checkbox.checked) {
+            li_tag.classList.add("completed");
+        } else {
+            li_tag.classList.remove("completed");
+        }
+        })
+
+         
+        // this only delete li tag card
+        deleteTag.addEventListener('click',function del(){
+
+           li_tag.remove() 
+            task.pop();
+           let total = task.length
+
+           console.log(total)
+            
+            count.innerHTML = total
+
+            if(total === 0){
+                noTask.style.display = "block";
+            }
+           
+        })
+
+        delall.addEventListener('click',function all(){
+            // this delete all li tag card
+            li_tag.remove()
+            task= []
+            let total = task.length
+            count.innerHTML = total
+            noTask.style.display = "block";
+        })
+        
+
+        }
+
+        
+    
+
+    </script>
+</body>
+</html>
